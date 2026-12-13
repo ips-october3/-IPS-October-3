@@ -13,6 +13,8 @@
 #yearview .hint a,#folderview .hint a{color:var(--accent);font-weight:800;text-decoration:none}
 .card.sub .thumb .num{font-size:22px}
 
+.fplay{margin:-2px 0 10px;padding:0 2px}
+.fplay audio,.fplay video{width:100%;border-radius:12px}
 #fileList{display:block}
 #fileList .card.sub{margin-bottom:8px}
 #folderview .fl-msg{margin:18px 4px;padding:18px;border:1px solid var(--line-2);border-radius:16px;background:var(--card);font-weight:700;font-size:14px;line-height:1.7}
@@ -104,10 +106,16 @@ function showFolder(id){
             +'<span class="pill"><span class="L-ar">فتح</span><span class="L-en">Open</span></span></span></a>';
       }else{
         var dl='https://drive.google.com/uc?export=download&id='+encodeURIComponent(it.id);
-        var view=it.webViewLink||dl;
-        html+='<div class="frow"><a class="fname" href="'+esc(view)+'" target="_blank" rel="noopener">'+esc(it.name)+'</a>'
+        var mt=it.mimeType||'';
+        var gnat=mt.indexOf('application/vnd.google-apps')===0;
+        var href=gnat?(it.webViewLink||dl):dl;
+        html+='<div class="frow"><a class="fname" href="'+esc(href)+'" target="_blank" rel="noopener">'+esc(it.name)+'</a>'
             +'<span class="fmeta">'+esc(fmt(it.size))+'</span>'
-            +'<a class="fdl" href="'+esc(dl)+'" target="_blank" rel="noopener"><span class="L-ar">تحميل</span><span class="L-en">Download</span></a></div>';
+            +'<a class="fdl" href="'+esc(href)+'" target="_blank" rel="noopener">'+(gnat?'<span class="L-ar">فتح</span><span class="L-en">Open</span>':'<span class="L-ar">تحميل</span><span class="L-en">Download</span>')+'</a></div>';
+        if(!gnat&&/^(audio|video)\//.test(mt)){
+          var tag=mt.indexOf('audio')===0?'audio':'video';
+          html+='<div class="fplay"><'+tag+' controls preload="none" src="'+esc(dl)+'"></'+tag+'></div>';
+        }
       }
     }
     fileList.innerHTML=html;
