@@ -180,7 +180,7 @@ var _pdfDoc=null,_pdfPage=1,_pdfRendering=false;
 function openPdf(id,name){
   var body=document.getElementById('vbody');
   body.className='pdfmode';
-  body.innerHTML='<div class="vload">بفتح الملف…</div>';
+  body.innerHTML='<div class="vload"><span class="L-ar">بفتح الملف…</span><span class="L-en">Opening the file&hellip;</span></div>';
   document.getElementById('vtitle').textContent=name||'';
   var _dl=document.getElementById('vdl');
   if(_dl)_dl.href='https://drive.google.com/uc?export=download&id='+encodeURIComponent(id);
@@ -204,7 +204,7 @@ function openPdf(id,name){
     document.getElementById('pnext').onclick=function(){goPage(1);};
     renderPage(1);
   }).catch(function(){
-    body.innerHTML='<div class="vload">مش قادر أفتح الملف ده دلوقتي.<br><a style="color:#2fe3a5" href="https://drive.google.com/uc?export=download&id='+encodeURIComponent(id)+'">نزّليه من هنا</a></div>';
+    body.innerHTML='<div class="vload"><span class="L-ar">مش قادر أفتح الملف ده دلوقتي.</span><span class="L-en">This file can&rsquo;t be opened right now.</span><br><a style="color:#2fe3a5" href="https://drive.google.com/uc?export=download&id='+encodeURIComponent(id)+'">'+'<span class="L-ar">نزّليه من هنا</span><span class="L-en">Download it here</span></a></div>';
   });
 }
 function goPage(d){
